@@ -1,0 +1,2 @@
+Current app: Salamander Grand Piano V3 samples by Alexander Holm, CC-BY 3.0. MP3 conversion via tonejs.github.io/audio/salamander. Source: https://archive.org/details/SalamanderGrandPianoV3
+The procedural fallback synth and demo composition are original. See 01-app/THIRD-PARTY.txt.

@@ -1,0 +1,10 @@
+Three.js 0.180.0 — MIT — https://github.com/mrdoob/three.js
+License: vendor/THREE-LICENSE.txt. Bundled unmodified three.module.js / three.core.js.
+MediaPipe Tasks Vision 0.10.14 — Apache-2.0 — https://github.com/google-ai-edge/mediapipe
+License: vendor/mediapipe-0.10.14/LICENSE. Bundle and WASM reused from this workspace's pinned hand-control assets.
+Hand Landmarker float16 v1 model — Google MediaPipe — https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Model terms: https://developers.google.com/mediapipe/solutions/vision/hand_landmarker#models
+Vazirmatn font — SIL Open Font License 1.1 — https://github.com/rastikerdar/vazirmatn
+Audio: Salamander Grand Piano V3 samples are used by the current app; an original procedural synthesizer is retained as fallback. Demo melody: original composition.
+
+Salamander Grand Piano V3 samples (samples/*.mp3) — Alexander Holm, CC-BY 3.0, https://archive.org/details/SalamanderGrandPianoV3 (mp3 conversion via tonejs.github.io/audio/salamander)

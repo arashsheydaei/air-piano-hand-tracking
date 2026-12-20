@@ -1,0 +1,18 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کیبورد چاپی هواپیانو</title>
+<style>@font-face{font-family:v;src:url(font.woff2)}body{margin:0;font:14px v,system-ui;background:#eee;color:#111}.ui{padding:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.ui select,.ui button{font:inherit;padding:8px 12px}.ui p{width:100%;margin:0;font-size:12px;color:#555;line-height:2}
+#sheet{background:#fff;margin:0 auto 30px;position:relative;box-shadow:0 4px 30px #0002}svg{display:block}
+@media print{.ui{display:none}body{background:#fff}#sheet{box-shadow:none;margin:0}}</style><style id="page"></style></head><body>
+<div class="ui"><label>اندازه <select id="size"><option value="a4-1">A4 · یک اکتاو · اندازهٔ واقعی</option><option value="a4-2" selected>A4 · دو اکتاو · کمی کوچک‌تر</option><option value="a3-2">A3 · دو اکتاو · اندازهٔ واقعی</option></select></label><button onclick="print()">چاپ 🖨</button>
+<p>در پنجرهٔ چاپ «مقیاس ۱۰۰٪ / Actual size» و حالت افقی رو انتخاب کن. برگه رو روی میز بچسبون و در برنامه، ۴ نقطه رو روی ۴ دایرهٔ گوشه بذار. در برنامه هم همون تعداد اکتاو رو انتخاب کن.</p></div>
+<div id="sheet"></div>
+<script>
+function draw(){const [paper,oct]=document.getElementById('size').value.split('-'),octaves=+oct,W=paper==='a3'?420:297,Hh=paper==='a3'?297:210,n=octaves*7+1,kw=Math.min(23.5,(W-30)/n),kh=Math.min(130,Hh-50),bw=kw*.58,bh=kh*.62,x0=(W-kw*n)/2,y0=(Hh-kh)/2+6;
+document.getElementById('page').textContent=`@page{size:${paper.toUpperCase()} landscape;margin:0}#sheet{width:${W}mm;height:${Hh}mm}`;
+const names=['دو','ر','می','فا','سل','لا','سی'];let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${Hh}mm" viewBox="0 0 ${W} ${Hh}">`;
+for(let i=0;i<n;i++){s+=`<rect x="${x0+i*kw}" y="${y0}" width="${kw}" height="${kh}" fill="#fff" stroke="#222" stroke-width=".4"/><text x="${x0+(i+.5)*kw}" y="${y0+kh-6}" font-size="${kw*.26}" text-anchor="middle" font-family="v" fill="#666">${names[i%7]}</text>`;}
+for(let o=0;o<octaves;o++)for(const k of [1,2,4,5,6])s+=`<rect x="${x0+(o*7+k)*kw-bw/2}" y="${y0}" width="${bw}" height="${bh}" fill="#111" rx="1"/>`;
+const c=[[x0,y0,1],[x0+n*kw,y0,2],[x0+n*kw,y0+kh,3],[x0,y0+kh,4]];for(const[x,y,i]of c)s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#5a8f00" stroke-width="1"/><circle cx="${x}" cy="${y}" r="1" fill="#5a8f00"/><text x="${x+(i===1||i===4?-7:7)}" y="${y+1.5}" font-size="5" text-anchor="middle" fill="#5a8f00" font-family="sans-serif">${i}</text>`;
+s+=`<text x="${W/2}" y="${y0-8}" font-size="4" text-anchor="middle" fill="#888" font-family="v">لبهٔ دور (طرف دوربین) · هواپیانو · arashcoder.dev/air-piano</text><text x="${W/2}" y="${y0+kh+9}" font-size="4" text-anchor="middle" fill="#888" font-family="v">لبهٔ نزدیک (طرف تو)</text></svg>`;
+document.getElementById('sheet').innerHTML=s;}
+document.getElementById('size').onchange=draw;draw();
+</script></body></html>
